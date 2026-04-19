@@ -1,0 +1,57 @@
+```mermaid
+flowchart TD
+
+START --> A1_Q1
+
+A1_Q1 --> A1_D1
+
+A1_D1 -->|Productive / Mixed| A1_Q2_HIGH
+A1_D1 -->|Stressful / Draining| A1_Q2_LOW
+
+A1_Q2_HIGH --> A1_Q3
+A1_Q2_LOW --> A1_Q3B
+
+A1_Q3 --> A1_R_INT
+A1_Q3B --> A1_R_EXT
+
+A1_R_INT --> BRIDGE_1_2
+A1_R_EXT --> BRIDGE_1_2B
+
+BRIDGE_1_2 --> A2_Q1
+BRIDGE_1_2B --> A2_Q1
+
+A2_Q1 --> A2_D1
+
+A2_D1 -->|Helped| A2_Q2_CONTR
+A2_D1 -->|Did tasks| A2_Q2_NEUTRAL
+A2_D1 -->|Expected / Frustrated| A2_Q2_ENT
+
+A2_Q2_CONTR --> A2_R_CONTR
+A2_Q2_NEUTRAL --> A2_R_NEUT
+A2_Q2_ENT --> A2_R_ENT
+
+A2_R_CONTR --> BRIDGE_2_3
+A2_R_NEUT --> BRIDGE_2_3C
+A2_R_ENT --> BRIDGE_2_3B
+
+BRIDGE_2_3 --> A3_Q1
+BRIDGE_2_3B --> A3_Q1
+BRIDGE_2_3C --> A3_Q1
+
+A3_Q1 --> A3_D1
+
+A3_D1 -->|Self / Tasks| A3_Q2_SELF
+A3_D1 -->|Team / Users| A3_Q2_OTHERS
+
+A3_Q2_SELF --> A3_Q3
+A3_Q2_OTHERS --> A3_Q3B
+
+A3_Q3 --> A3_R_SELF
+A3_Q3B --> A3_R_OTH
+
+A3_R_SELF --> SUMMARY
+A3_R_OTH --> SUMMARY2
+
+SUMMARY --> END
+SUMMARY2 --> END2
+```

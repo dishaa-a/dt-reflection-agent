@@ -1,0 +1,35 @@
+id	parentId	type	text	options	target	signal
+START	null	start	Good evening. Let's take a few minutes to reflect on your day.			
+A1_Q1	START	question	How did today feel overall?	Productive|Stressful|Mixed|Draining		
+A1_D1	A1_Q1	decision		answer=Productive|Mixed:A1_Q2_HIGH;answer=Stressful|Draining:A1_Q2_LOW		
+A1_Q2_HIGH	A1_D1	question	When things went well, what made it happen?	I prepared well|I adapted quickly|Others helped|It was luck		axis1:internal
+A1_Q2_LOW	A1_D1	question	When things didn’t go as planned, what did you do?	Focused on what I could control|Waited for others|Felt stuck|Pushed through alone		axis1:external
+A1_Q3	A1_Q2_HIGH	question	What best describes your role in outcomes today?	I shaped them|I adjusted as needed|I reacted to situations|Things happened to me		axis1:internal
+A1_Q3B	A1_Q2_LOW	question	What best describes your role in outcomes today?	I shaped them|I adjusted as needed|I reacted to situations|Things happened to me		axis1:external
+A1_R_INT	A1_Q3	reflection	You recognized where your actions influenced outcomes. That’s agency — it builds over time.			axis1:internal
+A1_R_EXT	A1_Q3B	reflection	It may have felt like things were out of your control. Still, there were moments where your choices mattered.			axis1:external
+BRIDGE_1_2	A1_R_INT	bridge	Now let’s shift from how you handled your day to what you contributed.		A2_Q1	
+BRIDGE_1_2B	A1_R_EXT	bridge	Now let’s shift from how you handled your day to what you contributed.		A2_Q1	
+A2_Q1	null	question	Which best describes your interactions today?	I helped someone|I did my tasks|I expected support|I felt others fell short		
+A2_D1	A2_Q1	decision		answer=I helped someone:A2_Q2_CONTR;answer=I did my tasks:A2_Q2_NEUTRAL;answer=I expected support|I felt others fell short:A2_Q2_ENT		
+A2_Q2_CONTR	A2_D1	question	How did you approach your responsibilities?	Went beyond expectations|Supported others|Improved something small|Did what was required		axis2:contribution
+A2_Q2_NEUTRAL	A2_D1	question	How did you approach your responsibilities?	Completed tasks|Maintained consistency|Avoided extra effort|Stayed within role		axis2:neutral
+A2_Q2_ENT	A2_D1	question	How did you approach your responsibilities?	Felt under-recognized|Compared effort|Waited for direction|Expected more from others		axis2:entitlement
+A2_R_CONTR	A2_Q2_CONTR	reflection	You focused on what you could give today. Contribution compounds into trust and growth.			axis2:contribution
+A2_R_ENT	A2_Q2_ENT	reflection	It’s easy to notice gaps in others. Harder — but more powerful — to notice what you can add.			axis2:entitlement
+A2_R_NEUT	A2_Q2_NEUTRAL	reflection	You stayed steady in your role today. There may be opportunities to go a step further.			axis2:neutral
+BRIDGE_2_3	A2_R_CONTR	bridge	Now let’s expand from what you contributed to who it impacted.		A3_Q1	
+BRIDGE_2_3B	A2_R_ENT	bridge	Now let’s expand from what you contributed to who it impacted.		A3_Q1	
+BRIDGE_2_3C	A2_R_NEUT	bridge	Now let’s expand from what you contributed to who it impacted.		A3_Q1	
+A3_Q1	null	question	Who were you mostly thinking about today?	Myself|My tasks|My team|Customers or users		
+A3_D1	A3_Q1	decision		answer=Myself|My tasks:A3_Q2_SELF;answer=My team|Customers or users:A3_Q2_OTHERS		
+A3_Q2_SELF	A3_D1	question	When facing challenges, your focus was:	My stress|My deadlines|Avoiding problems|Finishing work		axis3:self
+A3_Q2_OTHERS	A3_D1	question	When facing challenges, your focus was:	Team success|Helping others|User impact|Shared outcomes		axis3:others
+A3_Q3	A3_Q2_SELF	question	What mattered most today?	Finishing my work|Reducing stress|Avoiding issues|Getting through the day		axis3:self
+A3_Q3B	A3_Q2_OTHERS	question	What mattered most today?	Helping the team|Delivering value|Supporting others|Improving outcomes		axis3:others
+A3_R_SELF	A3_Q3	reflection	Today was centered on your own workload and challenges. That’s natural — but there’s a bigger picture around you.			axis3:self
+A3_R_OTH	A3_Q3B	reflection	You connected your work to others. That broader view is where meaning and impact grow.			axis3:others
+SUMMARY	A3_R_SELF	summary	Today you leaned {axis1.dominant} on control, {axis2.dominant} on contribution, and focused on {axis3.dominant}. Small shifts tomorrow can change the pattern.			
+SUMMARY2	A3_R_OTH	summary	Today you leaned {axis1.dominant} on control, {axis2.dominant} on contribution, and focused on {axis3.dominant}. Keep expanding this awareness.			
+END	SUMMARY	end	That’s it for today. See you tomorrow.			
+END2	SUMMARY2	end	That’s it for today. See you tomorrow.			
